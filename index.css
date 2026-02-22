@@ -1,0 +1,428 @@
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background-color: #dadada;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+/* ===============================
+   FULL HEIGHT LAYOUT FIX
+================================ */
+
+html, body {
+  height: 100%;
+}
+
+/* App vertical layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Middle content grows to push footer down */
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===============================
+   CENTERED PAGES (APPLY, SAVED, APPLIED)
+================================ */
+
+.center-page {
+  flex: 1;
+  display: flex;
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* horizontal center */
+  padding: 40px 15px;       /* mobile breathing space */
+}
+
+
+/* Job Card.......... */
+.job-card {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  gap: 6px; /* 👈 adjust this */
+}
+
+.job-card h3,
+.job-card p {
+  margin: 5px; /* remove default margins */
+}
+.job-card {
+  border-radius: 10px;
+  transition: transform 0.2s ease, 
+  box-shadow 0.2s ease;
+}
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Job pages........ */
+.jobs-page{
+    align-items: center;
+    justify-content: center;
+    display: grid;
+    padding: 25px;
+    row-gap: 25px;
+    column-gap: 20px;
+    grid-template-columns: repeat(4,1fr);
+}
+@media (max-width : 600px) {
+  .jobs-page{
+     grid-template-columns: repeat(1,1fr);
+  }
+}
+@media (min-width : 601px) {
+  .jobs-page{
+     grid-template-columns: repeat(3,1fr);
+  }
+}
+
+/* Apply btn...... */
+.view-Btn{
+    background-color: rgb(38, 38, 235);
+    border: none;
+    padding: 5px;
+    font-size: 16px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: white;
+    border-radius: 11px;
+    width: 50px;
+    cursor: pointer;
+    margin-top: auto;
+    text-decoration: none;
+}
+.view-Btn:hover {
+  background-color: rgb(20, 20, 200);
+}
+
+/* Jobs Details..... */
+
+.job-details-wrapper {
+  background-color: #dadada;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.job-details {
+  background-color: white;
+  border-radius: 16px;
+  width: 80%;
+  max-width: 900px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.job-details h1 {
+  margin-bottom: 20px;
+  color: #222;
+}
+.job-details p {
+  margin: 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+
+
+/* Apply Btn... */
+ .applyBtn {
+  background-color: rgb(38, 38, 235);
+  border: none;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+    'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  color: white;
+  border-radius: 11px;
+  width: 100px;
+  cursor: pointer;
+  margin: 20px auto;
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.applyBtn:hover {
+  background-color: rgb(20, 20, 200);
+}
+
+
+/* No jobs..... */
+.no-jobs{
+  grid-column: 1 / -1; /* span all columns */
+  text-align: center;
+  color: red;
+  font-size: 18px;
+}
+
+/* Filtered div..... */
+.filtered-area{
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  min-width: 370px;
+  gap: 10px;
+  width: 90%;
+  margin: auto;
+}
+.filtered-area input{
+  font-size: 16px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  padding: 7px;
+  margin: 7px;
+  outline: none;
+  background-color: white;
+  border: none;
+  border-radius: 13px;
+  width: 30%;
+  color: #111;
+}
+.filtered-area input:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.filtered-area select{
+  font-size: 16px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  padding: 7px;
+  margin: 7px;
+  outline: none;
+  background-color: white;
+  border: none;
+  border-radius: 13px;
+  width: 30%;
+}
+.filtered-area select:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.load-more-btn {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin: 2rem auto;
+  display: block;
+  background: whitesmoke;
+  padding: 7px;
+  color: black;
+  cursor: pointer;
+  border-radius: 7px;
+  border: none;
+  font-size: 16px;
+}
+.load-more-btn:active{
+  color: blue;
+}
+
+/* Apply.... */
+
+.apply-wrapper {
+  width: 80%;
+  max-width: 600px;
+  margin: 40px auto; /* 👈 small & clean */
+  background: white;
+  padding: 25px 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.apply-wrapper h2 {
+  margin-bottom: 20px;
+  color: #222;
+}
+.apply-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.apply-form input {
+  width: 60%;
+  margin: 10px 0;
+  padding: 10px;
+  font-size: 16px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+.applyNow {
+  width: 140px;
+  margin-top: 10px;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+/* Applied... */
+.applied-job-pages{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+.applied-job-card{
+  display: flex;
+  width: 80%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px;
+  background-color: white;
+  border-radius: 13px;
+}
+
+/* Save Btn.... */
+.saveBtn{
+  margin: 7px;
+  border: none;
+  cursor: pointer;
+  background-color: rgb(230, 243, 253);
+  border-radius: 13px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+/* Saved page.... */
+/* .saved-job-page{
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 30px;
+  margin: 23px auto;
+  width: 90%;
+}
+@media (max-width : 768px) {
+  .saved-job-page{
+    grid-template-columns: repeat(2,1fr);
+  }
+  
+}
+@media (min-width : 850px) {
+  .saved-job-page{
+    grid-template-columns: repeat(4,1fr);
+  }
+}   */
+
+.saved-job-page {
+  display: grid;
+
+  /* auto width cards */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 300px));
+
+  /* gap between cards */
+  gap: 30px;
+
+  /* 🔥 THIS IS THE KEY */
+  justify-content: center;   /* center grid horizontally */
+
+  margin: 30px auto;
+  width: 90%;
+}
+
+.empty-center {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+}
+/* Title top me rahe */
+.saved-title {
+  text-align: center;
+  margin: 30px 0 10px;
+  font-size: 22px;
+}
+
+/* Nav bar....... */
+
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 22px;
+  color: rgb(38, 38, 235);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-size: 16px;
+  color: #333;
+  padding-bottom: 4px;
+}
+
+.nav-link.active {
+  color: rgb(38, 38, 235);
+  border-bottom: 2px solid rgb(38, 38, 235);
+}
+
+
+/* Footer.... */
+
+.footer {
+  background-color: #111;
+  color: #fff;
+  padding: 30px 20px;
+  margin-top: 50px;
+  text-align: center;
+}
+
+.footer-top h3 {
+  margin-bottom: 5px;
+  color: rgb(38, 38, 235);
+}
+
+.footer-top p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-links {
+  margin: 15px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-links a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #aaa;
+}
